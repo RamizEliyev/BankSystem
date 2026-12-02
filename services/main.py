@@ -1,122 +1,97 @@
-import os
-import sys
-
-sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from models.transaction import Transaction
-from models.bankAccount import BankAccount
-from payments.payment import Payment,CashPayment,CardPayment
-from services.bankService import BankService
+import sys,os # Ilk 2 setri no module named "models" xetasi verdiyi ucun Ai den alib yazdim.
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from models.bankAccount import *
+from payments.payment import *
+from services.bankService import *
+from models.transaction import *
 
 
-def main():
-    bank = BankService()
+class BankApp:
+        def __init__(self,name):
+            self.bank = BankService(name)
 
-    while True:
-        print("""
-===== ABB BANK SYSTEM =====
-
-1. Create Bank Account
-2. Show All Accounts
-3. Deposit
-4. Withdraw
-5. Show Balance
-6. Show Transactions
-7. Change Bank Name
-8. Show Total Account count
-9. Make Payment
-
-0. Exit
-""")
-
-        choice = input("Choose an option: ")
-
-        if choice == "1":
-            owner = input("Enter owner name: ")
-            accountNumber = input("Enter account number: ")
-            bank.createAccount(owner, accountNumber)
-
-        elif choice == "2":
-            bank.showAllAccounts()
-
-        elif choice == "3":
-            number = input("Enter account number: ")
-            account = bank.findAccount(number)
-
-            if account:
-                amount = float(input("Enter amount: "))
-                account.deposit(amount)
-            else:
-                print("Account not found!")
-
-        elif choice == "4":
-            number = input("Enter account number: ")
-            account = bank.findAccount(number)
-
-            if account:
-                amount = float(input("Enter amount: "))
-                account.withdraw(amount)
-            else:
-                print("Account not found!")
-
-        elif choice == "5":
-            number = input("Enter account number: ")
-            account = bank.findAccount(number)
-
-            if account:
-                account.showBalance()
-            else:
-                print("Account not found!")
-
-        elif choice == "6":
-            number = input("Enter account number: ")
-            account = bank.findAccount(number)
-
-            if account:
-                account.showTransactions()
-            else:
-                print("Account not found!")
-
-        elif choice == "7":
-            name = input("Enter new bank name: ")
-            BankAccount.changeBankName(name)
-
-        elif choice == "8":
-            BankAccount.showAllAccountCount()
-
-        elif choice == "9":
-            number = input("Enter account number: ")
-            account = bank.findAccount(number)
-
-            if account:
-                amount = float(input("Enter payment amount: "))
-
-                print("1. Cash Payment")
-                print("2. Card Payment")
-
-                paymentChoice = input("Choose payment type: ")
-
-                if paymentChoice == "1":
-                    payment = CashPayment(account, amount)
-                    payment.pay()
-
-                elif paymentChoice == "2":
-                    payment = CardPayment(account, amount)
-                    payment.pay()
-
-                else:
-                    print("Invalid payment choice!")
-
-            else:
-                print("Account not found!")
-
-        elif choice == "0":
-            print("Thank you for using ABB Bank!")
-            break
-
-        else:
-            print("Invalid choice! Try again.")
+        def menu(self):
+            print(
+                '''
+        *************************  BANK SYSTEM   ***************************
 
 
-if __name__ == "__main__":
-    main()
+        ________________________________________________________________________________
+
+                1. Create Bank Account
+                2. Show All Accounts
+                3. Deposit
+                4. Withdraw
+                5. Show Balance
+                6. Show Transactions
+                7. Change Bank Name
+                8. Show Total Account count
+                9. Make Payment
+                
+                0. Exit
+
+
+        ________________________________________________________________________________
+                '''
+            )
+        def app(self):
+            while True:
+                self.menu()
+                try:
+                    
+                        choice = int(input('enter your choice: '))
+
+                        if choice == 1:
+                            accountNumber = int(input('enter account number: '))
+                            owner = input('enter account owner: ')
+                            balance = float(input('enter initial balance: '))
+                            self.bank.createAccount(owner, accountNumber, balance)
+
+
+                        elif choice == 2:
+                            self.bank.showAllAccounts()
+
+                        elif choice == 3:
+                            accountNumber = int(input("enter account number: "))
+                            amount = float(input("enter deposit amount: "))
+                            self.bank.deposit(accountNumber, amount)
+
+                        elif choice == 4:
+                            accountNumber = int(input("enter account number: "))
+                            amount = float(input("enter withdrawal amount: "))
+                            self.bank.withdraw(accountNumber, amount)
+
+                        elif choice == 5:
+                            accountNumber = int(input("enter account number: "))
+                            self.bank.showBalance(accountNumber)
+
+                        elif choice == 6:
+                            accountNumber = int(input("enter account number: "))
+                            self.bank.showTransactions(accountNumber)
+
+                        elif choice == 7:
+                            name = input("enter new bank name: ")
+                            self.bank.changeBankName(name)
+
+                        elif choice == 8:
+                            self.bank.showTotalAccountCount()
+
+                        elif choice == 9:
+                            accountNumber = int(input("enter account number: "))
+                            amount = float(input("enter payment amount: "))
+                            paymentType = input("enter payment type (cash/card): ")
+                            self.bank.makePayment(accountNumber, amount, paymentType)
+
+                        elif choice == 0:
+                            print('''
+                *************************   CLOSED PROGRAM........!******************************
+                *********************************************************************************************************************                      ***************************
+                **********************************************************************************                        ***************************  
+                            ''')
+                            break
+                except Exception as e:
+                    print('ERROR!' ,e)
+
+
+bankApp = BankApp("BANK SYSTEM")
+bankApp.app()

@@ -1,16 +1,18 @@
-class Payment:
-    def __init__(self, amount):
-        self.amount = amount
+from models.bankAccount import *
 
-    def pay(self):
+class Payment:
+    def pay(self,amount):
         pass
 
-
 class CashPayment(Payment):
-    def pay(self):
-        print(f"Cash payment: {self.amount} AZN")
-
+    def pay(self, amount):
+        print(f"Paid {amount} in cash")
 
 class CardPayment(Payment):
-    def pay(self):
-        print(f"Card payment: {self.amount} AZN")
+    def pay(self, amount):
+        print(f"Paid {amount} with card")
+
+def processPayment(payment, amount):
+    payment.pay(amount)
+
+payments = [CashPayment(), CardPayment()]

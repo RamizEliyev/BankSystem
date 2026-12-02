@@ -7,47 +7,36 @@ class BankAccount:
         self.accountNumber = accountNumber
         self.balance = balance
 
+
         BankAccount.countOfUsers += 1
         self.transactions = []
 
     @staticmethod
     def validateAmount(amount):
-        return isinstance(amount, (int, float)) and not isinstance(amount, bool) and amount > 0
+        return amount > 0 
 
-    def deposit(self, amount):
-        if BankAccount.validateAmount(amount):
+    def deposit(self,amount):
+        if self.validateAmount(amount):
             self.balance += amount
-            self.transactions.append(f"Deposited: {amount} AZN")
-            print(f"{amount} AZN successfully deposited.")
-        else:
-            print("Invalid amount!")
+            self.transactions.append(f"Deposited: {amount}")
 
-    def withdraw(self, amount):
-        if not BankAccount.validateAmount(amount):
-            print("Invalid amount!")
-        elif amount > self.balance:
-            print("Insufficient balance!")
-        else:
+
+    def withdraw(self,amount):
+        if self.validateAmount(amount) and amount <= self.balance:
             self.balance -= amount
-            self.transactions.append(f"Withdrawn: {amount} AZN")
-            print(f"{amount} AZN successfully withdrawn.")
+            self.transactions.append(f"withdraw: {amount}")
 
     def showBalance(self):
-        print(f"Current balance: {self.balance} AZN")
+        print(f"Balance for {self.owner}: {self.balance}")
 
     def showTransactions(self):
-        if not self.transactions:
-            print("No transactions yet.")
-        else:
-            for transaction in self.transactions:
-                print(transaction)
+        for transaction in self.transactions:
+            print(transaction)
 
     @classmethod
     def showAllAccountCount(cls):
-        print(f"Total accounts: {cls.countOfUsers}")
+        print(f"Total number of accounts: {cls.countOfUsers}")
 
     @classmethod
     def changeBankName(cls, name):
         cls.bankName = name
-        print(f"Bank name changed to: {cls.bankName}")
-
